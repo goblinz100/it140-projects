@@ -7,25 +7,24 @@
 
 **Theme:**
 
-TODO: Name and briefly describe your game's theme.
+TODO: Blackwater Light is a haunted-lighthouse adventure set on a stormy island off a rocky coast.
 
 **Storyline:**
 
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
+TODO: The player is a fisherman shipwrecked on Blackwater Island during a storm. The lighthouse beacon has gone dark, and ships are headed for the rocks. To relight the beacon, the player must search the lighthouse grounds and gather six items: the Fresnel Lens, the Keeper's Logbook, a Box of Matches, an Iron Key, a Brass Wrench, and a Can of Lamp Oil. The threat is the Drowned Keeper, a ghost who haunts the Lamp Room at the top of the tower. If the player enters the Lamp Room with all six items, they relight the beacon and banish him. If they enter with anything missing, he drags them into the sea and the game is over.
 
 ## Rooms
 
 Project One requires a minimum of eight rooms.
 
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
+1.Keeper's Cottage (start room)
+2.Watch Room
+3.Library
+4.Kitchen
+5.Radio Room
+6.Supply Shed
+7.Boathouse
+8.Lamp Room (villain room)
 
 Add more rooms if your design needs them.
 
@@ -34,19 +33,19 @@ Add more rooms if your design needs them.
 With the minimum eight-room design, Project One requires at least six items.
 Every room except the start room and villain room must contain one item.
 
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
+1. Fresnel Lens (Watch Room)
+2. Keeper's Logbook (Library)
+3. Box of Matches (Kitchen)
+4. Iron Key (Radio Room)
+5. Brass Wrench (Supply Shed)
+6. Can of Lamp Oil (Boathouse)
 
 If you add rooms beyond the minimum, add an item for every additional room
 except the start room and villain room.
 
 ## Villain
 
-TODO: Identify and briefly describe the villain.
+TODO: The Drowned Keeper is the ghost of the lighthouse's last keeper, lost at sea in a storm years ago. He haunts the Lamp Room and keeps the beacon dark. Only a player carrying all six items can relight the lamp and banish him.
 
 ## Storyboard and Map Check
 
