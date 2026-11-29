@@ -3,31 +3,79 @@
 # Graded checkpoint: Module Five Project One
 # Later use: get-item and inventory design for M7 Project Two
 #
-# Review the course-provided get-item flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, SET, ADD, or similar terms.
+# Game: Blackwater Light
 
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    # 1. Information the get-item process needs
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    SET room_items TO a dictionary that links each room to its item:
+        "Keeper's Cottage" : none                 # start room
+        "Watch Room"       : "Fresnel Lens"
+        "Library"          : "Keeper's Logbook"
+        "Kitchen"          : "Box of Matches"
+        "Radio Room"       : "Iron Key"
+        "Supply Shed"      : "Brass Wrench"
+        "Boathouse"        : "Can of Lamp Oil"
+        "Lamp Room"        : none                 # villain room (Drowned Keeper)
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    SET current_room TO the room the player is in now
+    SET room_item TO room_items[current_room]
+    SET inventory TO the player's current list of items
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    # 2. Prompt for and receive the player's get-item command
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+    OUTPUT "Enter your move:"
+    INPUT command                                 # example: "get Iron Key"
+    SPLIT command INTO action AND requested_item
+    SET action TO lowercase action
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
+    IF action is "get" THEN
+
+        # 3. Validate whether the requested item is available in this room
+
+        IF room_item is not none AND
+           lowercase requested_item equals lowercase room_item THEN
+
+            # 4. Valid request: update the inventory and tell the player
+
+            ADD room_item TO inventory
+            SET room_items[current_room] TO none  # the item can't be taken twice
+            OUTPUT room_item + " retrieved!"
+            OUTPUT "Inventory: " + inventory
+
+        ELSE IF room_item is none THEN
+
+            # 5. Invalid request: nothing to pick up here
+            #    (start room, villain room, or item already taken)
+
+            OUTPUT "There is nothing here to pick up."
+
+        ELSE
+
+            # 5. Invalid request: the item named is not in this room
+
+            OUTPUT "You can't get " + requested_item + "!"
+
+        END IF
+
+    END IF
+
+    # 6. Return to the larger gameplay loop
+
+    RETURN inventory TO the main game loop
+    # The main loop shows the player's status, then asks for the next command.
+    # It keeps repeating until the player enters the Lamp Room, then checks:
+    #     IF number of items in inventory equals 6 THEN
+    #         OUTPUT "You relight the beacon. The Drowned Keeper fades into the fog. You win!"
+    #     ELSE
+    #         OUTPUT "The Drowned Keeper drags you into the sea... GAME OVER!"
+    #     END IF
 
 END get_item
 
 
 # References
 
+# Southern New Hampshire University. 
+#     [Course material]. IT 140: Introduction to Scripting.
