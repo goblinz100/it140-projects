@@ -1,25 +1,84 @@
-# Project One Move-Between-Rooms Pseudocode
+## Project One Move-Between-Rooms Pseudocode
 #
 # Graded checkpoint: Module Five Project One
 # Later use: conceptual support for M6; movement design for M7
 #
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+# Game: Blackwater Light (names match game_storyboard.md and game_map.drawio)
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+# 1. Information the movement process needs
 
-# TODO 2: Prompt for and receive the player's movement command.
+SET rooms TO a dictionary that links each room to its neighbors:
+    "Keeper's Cottage" : North -> "Watch Room", South -> "Boathouse",
+                         East -> "Supply Shed", West -> "Kitchen"
+    "Watch Room"       : North -> "Lamp Room", South -> "Keeper's Cottage",
+                         East -> "Radio Room", West -> "Library"
+    "Library"          : East -> "Watch Room", South -> "Kitchen"
+    "Kitchen"          : North -> "Library", East -> "Keeper's Cottage"
+    "Radio Room"       : West -> "Watch Room"
+    "Supply Shed"      : West -> "Keeper's Cottage"
+    "Boathouse"        : North -> "Keeper's Cottage"
+    "Lamp Room"        : South -> "Watch Room"
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+SET current_room TO "Keeper's Cottage"
+SET villain_room TO "Lamp Room"
+SET valid_directions TO North, South, East, West
+SET total_items TO 6
+SET inventory TO an empty list
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+# 6. Repeated gameplay: keep accepting commands until an ending occurs
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+WHILE current_room is not villain_room
+    OUTPUT "You are in the " + current_room
+    OUTPUT "Inventory: " + inventory
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+    # 2. Prompt for and receive the player's movement command
+
+    OUTPUT "Enter your move:"
+    INPUT command
+    SPLIT command INTO action AND direction
+    SET action TO lowercase action
+    SET direction TO title case direction
+
+    IF action is "exit" THEN
+        OUTPUT "You leave the island."
+        END GAME
+    ELSE IF action is "go" THEN
+
+        # 3. Validate whether the move is possible from the current room
+
+        IF direction is in valid_directions AND
+           direction is a key in rooms[current_room] THEN
+
+            # 4. Valid move: update the room and tell the player
+
+            SET current_room TO rooms[current_room][direction]
+            OUTPUT "You move " + direction + " to the " + current_room + "."
+
+        ELSE IF direction is not in valid_directions THEN
+
+            # 5. Invalid move: the direction is not a real direction
+
+            OUTPUT "Invalid direction. Use North, South, East, or West."
+
+        ELSE
+
+            # 5. Invalid move: there is no door that way from this room
+
+            OUTPUT "You can't go that way!"
+
+        END IF
+    ELSE IF action is "get" THEN
+        CALL the get-item process
+    ELSE
+        OUTPUT "Invalid command!"
+    END IF
+END WHILE
+
+# 6. Ending: the player has entered the villain room
+
+IF number of items in inventory equals total_items THEN
+    OUTPUT "You relight the beacon. The Drowned Keeper fades into the fog. You win!"
+ELSE
+    OUTPUT "The Drowned Keeper drags you into the sea... GAME OVER!"
+END IF
+OUTPUT "Thanks for playing. Hope you enjoyed it!"
